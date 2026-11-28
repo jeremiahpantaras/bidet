@@ -1,24 +1,48 @@
+# Dependencies
+node_modules/
+
+# Build output (rebuilt by `npm run build` or by your host)
+dist/
+dist-ssr/
+
+# Original full-size photos — keep these out of the repo.
+# The site only needs the optimized copies in public/photos/ (those ARE committed).
+originals/
+raw/
+*.heic
+*.HEIC
+*.mov
+*.MOV
+*.mp4
+*.mkv
+
+# Environment / local overrides
+.env
+.env.*
+*.local
+
 # Logs
-logs
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
-lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# Caches
+.cache/
+.vite/
+*.tsbuildinfo
+.eslintcache
 
-# Editor directories and files
+# Local tooling
+.claude/
+
+# Editor / OS
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+Thumbs.db
 *.suo
-*.ntvs*
-*.njsproj
-*.sln
 *.sw?
