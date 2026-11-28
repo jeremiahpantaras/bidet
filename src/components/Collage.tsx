@@ -23,7 +23,7 @@ function Item({ photo, i, p, list }: { photo: Photo; i: number; p: MotionValue<n
   return (
     <motion.div
       className="collage-item"
-      style={{ left: `${L.l}%`, top: `${L.t}vh`, width: `clamp(130px, ${L.w}vw, 420px)`, y, rotate }}
+      style={{ left: `min(${L.l}%, calc(100% - clamp(130px, ${L.w}vw, 420px) - 12px))`, top: `${L.t}vh`, width: `clamp(130px, ${L.w}vw, 420px)`, y, rotate }}
     >
       <Frame photo={photo} small list={list} index={i} style={{ aspectRatio: `${photo.w} / ${photo.h}`, borderRadius: 4 }} />
     </motion.div>

@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { motion, useMotionTemplate, useScroll, useTransform, type MotionValue } from 'motion/react'
 import type { Photo } from '../content'
+import { useViewport } from '../hooks'
 
 const ring = [
   { x: -34, y: -22, r: -8 },
@@ -31,13 +32,22 @@ function Satellite({ photo, i, p }: { photo: Photo; i: number; p: MotionValue<nu
 export function Zoom({ hero, around, title, caption }: { hero: Photo; around: Photo[]; title: string[]; caption: string }) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end end'] })
-  const narrow = typeof window !== 'undefined' && window.innerWidth < 760
+  const vp = useViewport()
+  const narrow = vp.narrow
 
-  const v = useTransform(p, [0.05, 0.6], [narrow ? 28 : 30, 0])
-  const h = useTransform(p, [0.05, 0.6], [narrow ? 18 : 38, 0])
+  // Desktop: the window opens from a small card to full-bleed.
+  // Phone: the photo is shown whole (contain). The window starts as a card the photo's own
+  // shape and opens to the full screen, so nothing gets cropped or blown up.
+  const photoH = (vp.w * hero.h) / hero.w
+  const startV = narrow ? ((vp.h - photoH * 0.78) / 2 / vp.h) * 100 : 30
+  const startH = narrow ? 11 : 38
+  // phone: first grow to exactly the photo's edges, then open onto the dark backdrop for the text
+  const photoV = narrow ? Math.max(0, ((vp.h - photoH) / 2 / vp.h) * 100) : 15
+  const v = useTransform(p, [0.05, 0.42, 0.6], [startV, photoV, 0])
+  const h = useTransform(p, [0.05, 0.6], [startH, 0])
   const round = useTransform(p, [0.05, 0.6], [8, 0])
   const clipPath = useMotionTemplate`inset(${v}% ${h}% ${v}% ${h}% round ${round}px)`
-  const scale = useTransform(p, [0.05, 0.75], [1.35, 1])
+  const scale = useTransform(p, [0.05, 0.75], narrow ? [1.06, 1] : [1.35, 1])
   const copyOpacity = useTransform(p, [0.6, 0.72], [0, 1])
   const copyY = useTransform(p, [0.6, 0.78], [40, 0])
   const shade = useTransform(p, [0.5, 0.7], [0, 1])
@@ -48,8 +58,8 @@ export function Zoom({ hero, around, title, caption }: { hero: Photo; around: Ph
         {around.map((ph, i) => (
           <Satellite key={ph.id} photo={ph} i={i} p={p} />
         ))}
-        <motion.div className="zoom-hero" style={{ clipPath, backgroundColor: hero.tint }}>
-          <motion.img src={hero.src} alt="" style={{ scale }} loading="lazy" />
+        <motion.div className="zoom-hero" style={{ clipPath, backgroundColor: narrow ? 'var(--ink)' : hero.tint }}>
+          <motion.img src={hero.src} alt="" style={{ scale, objectFit: narrow ? 'contain' : 'cover' }} loading="lazy" />
           <motion.div className="zoom-shade" style={{ opacity: shade }} />
         </motion.div>
         <motion.div className="zoom-copy" style={{ opacity: copyOpacity, y: copyY }}>

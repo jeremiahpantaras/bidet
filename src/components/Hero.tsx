@@ -93,7 +93,7 @@ export function Hero() {
           animate={{ opacity: 1 }}
           transition={{ delay: 1.2, duration: 1 }}
         >
-          for <span className="rose">{names.to}</span> — from the one behind the camera
+          for <span className="rose">{names.to}</span> — my {names.pet}, my {names.nick}
         </motion.div>
 
         <motion.div

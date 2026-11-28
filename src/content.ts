@@ -28,14 +28,17 @@ const imgRange = (from: number, to: number) =>
 /* ───────────────────────────── Edit these words ───────────────────────────── */
 
 export const names = {
-  /** Her name, as you'd call her. */
-  to: 'my love',
+  /** Her name. */
+  to: 'Laiza',
+  /** What you call her. */
+  nick: 'Katkat',
+  pet: 'Kitty',
   /** Your name, for the signature. */
   from: 'Jeremiah',
 }
 
 /** Placeholder — rewrite this in your own words. Wrap a word in *stars* to make it pink. */
-export const letter = `Happy birthday, ${names.to}. I went through every one of these photos and kept stopping at the same thing — you, mid-laugh, a little blurry because I couldn't hold the camera still. Thank you for the matching ties and the lake, the smoke and the sun, the field we ran across, and the day you showed up just to stand next to me. I don't need a perfect picture. I just want *more* *of* *these*, *with* *you*, for as long as you'll let me.`
+export const letter = `Happy birthday, ${names.pet}. I went through every one of these photos and kept stopping at the same thing — you, mid-laugh, a little blurry because I couldn't hold the camera still. Thank you for the matching ties and the lake, the smoke and the sun, the field we ran across, and the day you showed up just to stand next to me. I don't need a perfect picture. I just want *more* *of* *these*, *with* *you*, for as long as you'll let me.`
 
 /* ─────────────────────────────── The chapters ─────────────────────────────── */
 

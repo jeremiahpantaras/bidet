@@ -48,7 +48,7 @@ export function Finale() {
         lines={[
           'Happy',
           <>
-            birthday, <span className="rose">{names.to}.</span>
+            birthday, <span className="rose">{names.nick}.</span>
           </>,
         ]}
       />

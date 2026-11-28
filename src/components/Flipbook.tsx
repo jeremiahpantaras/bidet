@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion, useInView, useMotionValueEvent, useScroll, useTransform } from 'motion/react'
 import type { Photo } from '../content'
+import { useViewport } from '../hooks'
 
 type Beat = { at: number; text: string }
 
@@ -29,7 +30,8 @@ export function Flipbook({
     setIdx(Math.min(frames.length - 1, Math.max(0, Math.floor(v * frames.length))))
     setBeatIdx(beats.reduce((acc, b, i) => (v >= b.at ? i : acc), 0))
   })
-  const scale = useTransform(p, [0, 1], [1.02, 1.12])
+  const { narrow } = useViewport()
+  const scale = useTransform(p, [0, 1], narrow ? [1, 1.04] : [1.02, 1.12])
   const beat = beats[beatIdx]
 
   const images = (

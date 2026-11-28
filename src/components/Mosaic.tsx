@@ -1,4 +1,4 @@
-import { useRef } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { motion, useInView } from 'motion/react'
 import type { Photo } from '../content'
 import { useLightbox } from './Lightbox'
@@ -18,8 +18,15 @@ function Tile({ photo, i, list }: { photo: Photo; i: number; list: Photo[] }) {
   return (
     <motion.div
       ref={ref}
-      className="frame clickable"
-      style={{ gridColumn: `span ${c}`, gridRow: `span ${r}`, backgroundColor: photo.tint }}
+      className={`frame clickable ${photo.w > photo.h ? 'land' : 'port'}`}
+      style={
+        {
+          '--c': c,
+          '--r': r,
+          '--ar': `${photo.w} / ${photo.h}`,
+          backgroundColor: photo.tint,
+        } as CSSProperties
+      }
       initial={{ clipPath: from }}
       animate={inView ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
       transition={{ duration: 1.3, ease: [0.76, 0, 0.24, 1], delay: (i % 3) * 0.08 }}
