@@ -1,6 +1,6 @@
 import { ReactLenis } from 'lenis/react'
 import { MotionConfig } from 'motion/react'
-import { chapters as c, letter, names } from './content'
+import { chapters as c, names } from './content'
 import { LightboxProvider } from './components/Lightbox'
 import { Chrome } from './components/Chrome'
 import { Hero } from './components/Hero'
@@ -66,7 +66,7 @@ export default function App() {
               <Pairs left={c.yearbook.left} right={c.yearbook.right} kicker={c.yearbook.kicker} title={c.yearbook.title} />
             </div>
 
-            <Letter text={letter} />
+            <Letter />
             <Finale />
             <Roll />
 

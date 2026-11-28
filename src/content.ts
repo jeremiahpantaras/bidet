@@ -37,8 +37,21 @@ export const names = {
   from: 'Jeremiah',
 }
 
-/** Placeholder — rewrite this in your own words. Wrap a word in *stars* to make it pink. */
-export const letter = `Happy birthday, ${names.pet}. I went through every one of these photos and kept stopping at the same thing — you, mid-laugh, a little blurry because I couldn't hold the camera still. Thank you for the matching ties and the lake, the smoke and the sun, the field we ran across, and the day you showed up just to stand next to me. I don't need a perfect picture. I just want *more* *of* *these*, *with* *you*, for as long as you'll let me.`
+/**
+ * The letter, in his own words. One string per paragraph.
+ * Wrap a word in *stars* to tint it pink. ❤️ becomes a small hand-drawn heart.
+ */
+export const letter = {
+  greeting: 'Happy birthday, my darling! ❤️',
+  paragraphs: [
+    `Another year of your beautiful life, and I feel so blessed that I get to be part of it. Baby, looking back at everything we've been through, all the happy moments, little arguments, misunderstandings, and challenges, I wouldn't trade this journey for anything.`,
+    `I know we're not perfect, love, and we have our own differences. But I hope you never doubt how much I love you. I don't just want to be with you during the happy days. I want to be there when you're emotional, overwhelmed, overthinking, or simply having a bad day. You don't always have to be okay with me, darling. You can be vulnerable, and I'll still love you through it all.`,
+    `My babycakes, I hope you never forget that you are *loved*, *appreciated*, *treasured*, and *chosen*. I'm not just here for the beautiful moments. I'm here because I want a future with you. I want more birthdays, more adventures, more late-night conversations, more laughter, and countless ordinary days made special because we're together.`,
+    `Happy birthday again, my love! I pray that this new chapter brings you happiness, good health, and everything your heart desires. I'll always be proud of you and will continue cheering for you in everything you do.`,
+    `I love you so, so much, baby. And if I had to go through our journey all over again just to find my way back to you, I'd do it *without* *hesitation*.`,
+  ],
+  signoff: 'Always your fave hooman, made with love. ❤️',
+}
 
 /* ─────────────────────────────── The chapters ─────────────────────────────── */
 
